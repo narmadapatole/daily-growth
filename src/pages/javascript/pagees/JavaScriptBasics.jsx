@@ -199,14 +199,14 @@ const JavaScriptBasics = () => {
         // "Closures are useful for data hiding, callbacks and maintaining state.",
         "A closure is cretaed when a function remembers & accesses variables from its outer (Parent) scope even after the outer function has finished executing.",
         "function outer() { let message = Hello Developer;",
-       " function inner() {",
+        " function inner() {",
         "  console.log(message);",
-      "  }",
-      "  return inner;",
-     " }",
-     " const result = outer();",
-      "result(); // Output: Hello Developer",
-       " } "
+        "  }",
+        "  return inner;",
+        " }",
+        " const result = outer();",
+        "result(); // Output: Hello Developer",
+        " } ",
       ],
     },
     {
@@ -240,9 +240,6 @@ const JavaScriptBasics = () => {
         "Functions can be assigned to variables.",
         "Functions can be passed as arguments.",
         "Functions can be returned from other functions.",
-       
-
-
       ],
     },
     {
@@ -251,7 +248,7 @@ const JavaScriptBasics = () => {
         "A callback is a function passed as an argument to another function & execute later",
         "The receiving function can execute the callback later.",
         "Callbacks are commonly used for asynchronous operations and event handling.",
-         "function greet(name,callback){",
+        "function greet(name,callback){",
         "console.log(hello,name)",
         "callback();",
         "}",
@@ -264,9 +261,9 @@ const JavaScriptBasics = () => {
         "console.log(Good Bye)",
         "})",
 
-       " 3. setTimeout( () =>{",
-          "console.log(Hello);",
-        "},2000);"
+        " 3. setTimeout( () =>{",
+        "console.log(Hello);",
+        "},2000);",
       ],
     },
     {
@@ -275,15 +272,15 @@ const JavaScriptBasics = () => {
         "The Event Loop helps JavaScript handle asynchronous operations.",
         "It continuously checks whether the call stack is empty.",
         "When appropriate, queued callbacks can be moved to the call stack for execution.",
-        
       ],
     },
     {
       title: "29. Web APIs",
       notes: [
-        "Web APIs are browser-provided features available to JavaScript.",
+        // "Web APIs are browser-provided features available to JavaScript.",
+        "Web APIs (Application Prgramming Interfaces) are features provided by the browser that allow javascript to perform asynchronous operations and interact with the web environment.",
         "Examples include DOM APIs, setTimeout, fetch and event APIs.",
-        "These browser features help JavaScript perform operations outside the main call stack.",
+        // "These browser features help JavaScript perform operations outside the main call stack.",
       ],
     },
     {
@@ -292,6 +289,14 @@ const JavaScriptBasics = () => {
         "setTimeout schedules a callback to run after a minimum delay.",
         "The callback does not execute immediately after the timer expires if the call stack is busy.",
         "The Event Loop coordinates when the callback can execute.",
+        "setTimeout(callbackFunction,delay)",
+        "console.log(Start);",
+
+        "setTimeout(() => {",
+        "  console.log(Hello Developer);",
+        "}, 2000);",
+
+        "console.log(End);",
       ],
     },
     {
@@ -313,9 +318,9 @@ const JavaScriptBasics = () => {
     {
       title: "33. map / filter / reduce",
       notes: [
-        "map() creates a new array by transforming every element.",
-        "filter() creates a new array containing elements that satisfy a condition.",
-        "reduce() processes array elements and produces a single accumulated result.",
+        "The map() method is used to transform each element of an array and returns a new array.",
+        "The filter() method is used to filter array elements based on a condition and returns a new array containing only matching elements.",
+        "The reduce() method is used to reduce all array elements into a single value.",
       ],
     },
     {
@@ -360,8 +365,8 @@ const JavaScriptBasics = () => {
     {
       title: "38. Mutable vs Immutable",
       notes: [
-        "Mutable data can be changed after creation.",
-        "Immutable data should be treated as data that is not changed directly.",
+        "Mutable means an existing value or object can be changed after it is created. ",
+        "Immutable means an existing value is not changed. Instead, we create a new value with the required changes .",
         "Objects and arrays are mutable by default in JavaScript.",
         "Creating new objects or arrays is commonly used when following immutable update patterns.",
       ],
@@ -369,10 +374,106 @@ const JavaScriptBasics = () => {
     {
       title: "39. Shallow Copy vs Deep Copy",
       notes: [
-        "A shallow copy copies only the first level.",
-        "Nested objects may still reference the same original objects.",
-        "A deep copy creates independent copies of nested data.",
-        "Spread syntax creates a shallow copy.",
+        // "A shallow copy copies only the first level.",
+        // "Nested objects may still reference the same original objects.",
+        // "A deep copy creates independent copies of nested data.",
+        // "Spread syntax creates a shallow copy.",
+
+        "1. First understand Object Reference",
+        "In JavaScript, objects are stored and accessed through references.",
+        "Example:",
+        " const user1 = {",
+        "name: Narmada",
+        " age: 29",
+        "};",
+        "const user2 = user1;",
+        "user2.name = Priya;",
+        "console.log(user1.name);",
+        "console.log(user2.name);",
+        "Output:",
+        "Priya",
+        "Priya",
+        "Why?",
+        "Because user1 and user2 are pointing to the same object in memory.",
+"2. What is Shallow Copy?",
+"Shallow Copy means creating a new object, but nested objects inside it are still shared.",
+"Example:",
+"const user1 = {",
+ " name: Narmada",
+  "age: 29",
+ " address: {",
+   "city: Pune",
+   " state: Maharashtra",
+
+ " }",
+"};",
+"// Shallow copy",
+"const user2 = { ...user1 };",
+
+"user2.name = Priya;",
+
+"console.log(user1.name);",
+"console.log(user2.name);",
+"Output :",
+"Narmada",
+"Priya",
+"Why?",
+"Because user2 is a new object. Changing its top-level name doesn't affect user1.",
+"But now look at this:",
+"user2.address.city = Mumbai;",
+"console.log(user1.address.city);",
+"console.log(user2.address.city);",
+"Output :",
+"Mumbai",
+"Mumbai",
+"Why? Because the nested address object is shared between both objects.",
+"How to create a shallow copy?",
+"Three commonly used methods:",
+"// 1. Spread operator : const copy1 = { ...user1 };",
+"// 2. Object.assign() : const copy2 = Object.assign({}, user1);",
+"// 3. Array slice() : const arrCopy = [1, 2, 3].slice();",
+"3. What is Deep Copy?   : Deep Copy means creating a completely independent copy, including nested objects.",
+"Example:",
+"const user1 = {",
+ " name: Narmada",
+  "age: 29,",
+"  address: {",
+  "  city: Pune",
+    "state: Maharashtra",
+ " }",
+"};",
+"// Deep copy ",
+"const user2 = structuredClone(user1);",
+"user2.name = Priya;",
+"user2.address.city = Mumbai;",
+"console.log(user1);",
+"console.log(user2);",
+"Output",
+"// user1",
+"{",
+  "name: Narmada",
+  "age: 29",
+ " address: {",
+    "city: Pune",
+    "state: Maharashtra",
+ " }",
+"}",
+"// user2",
+"{",
+ " name: Priya",
+  "age: 29",
+  "address: {",
+   " city:Mumbai",
+    "state: Maharashtra",
+ " }",
+"}",
+
+
+
+
+
+
+
       ],
     },
     {
@@ -427,18 +528,10 @@ const JavaScriptBasics = () => {
               🟨 JavaScript Basics
             </Typography>
 
-            <Chip
-              label="Personal Notes"
-              size="small"
-              color="primary"
-            />
+            <Chip label="Personal Notes" size="small" color="primary" />
           </Stack>
 
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ mt: 1 }}
-          >
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
             JavaScript theory, interview questions and important concepts.
           </Typography>
         </CardContent>
@@ -449,11 +542,7 @@ const JavaScriptBasics = () => {
         {topics.map((topic, index) => (
           <Card key={index}>
             <CardContent>
-              <Typography
-                variant="h6"
-                fontWeight={700}
-                sx={{ mb: 1.5 }}
-              >
+              <Typography variant="h6" fontWeight={700} sx={{ mb: 1.5 }}>
                 {topic.title}
               </Typography>
 
